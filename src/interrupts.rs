@@ -70,7 +70,7 @@ pub fn set_private_irq_handler(intid: IntId, handler: IrqHandler) -> Option<IrqH
                 .borrow(token)
                 .lock()
                 .contains_key(&intid),
-            "Private IRQ handler already exists for {intid:?}",
+            "Shared IRQ handler already exists for {intid:?}",
         );
         PRIVATE_IRQ_HANDLERS
             .get()
